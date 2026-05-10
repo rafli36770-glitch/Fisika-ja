@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELOMPOK 3 • Energi Alternatif & Bioteknologi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@400;500&display=swap');
+        
+        :root { --neon-cyan: #00f7ff; --neon-purple: #c300ff; }
+        
+        * { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+        
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .title-font { font-family: 'Orbitron', sans-serif; }
+        
+        .landing-bg { background: radial-gradient(circle at center, #0a0a2a 0%, #000011 70%); overflow: hidden; }
+        .neon-text { text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-purple); }
+        
+        .glow-button { position: relative; box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan); }
+        .glow-button::before {
+            content: ''; position: absolute; inset: -2px;
+            background: linear-gradient(45deg, #00f7ff, #c300ff, #00ff9d);
+            z-index: -1; filter: blur(10px); opacity: 0.8;
+            animation: pulse 2s infinite; border-radius: 9999px;
+        }
+        @keyframes pulse { 0%,100% {opacity:0.6} 50% {opacity:1} }
+        
+        .particle { position: absolute; background: #00f7ff; border-radius: 50%; animation: floatParticle 15s linear infinite; opacity: 0.7; }
+        
+        .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-2px; left:0; background:linear-gradient(to right, var(--neon-cyan), var(--neon-purple)); }
+        .nav-link:hover::after, .tab-active::after { width:100%; }
+        .tab-active { color:#00f7ff; }
+        
+        .card-hover:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 25px 50px -12px rgb(0 247 255); }
+        
+        .section-header::before {
+            content:''; position:absolute; left:-20px; top:50%; width:60px; height:3px;
+            background:linear-gradient(to right, #00f7ff, transparent);
+        }
+        
+        .member-card { border:2px solid #00f7ff; box-shadow:0 0 25px #00f7ff; }
+        
+        .quiz-option { transition:all 0.3s ease; }
+        .quiz-option:hover { transform:scale(1.02); background-color:#112233; }
+        .correct { background-color:#00ff9d !important; color:#000; }
+        .wrong { background-color:#ff0033 !important; color:#fff; }
+        
+        .score-bar { transition: width 1s ease; }
+    </style>
+</head>
+<body class="bg-[#05050f] text-white overflow-x-hidden">
+
+    <!-- LANDING -->
+    <div id="landing" class="landing-bg min-h-screen flex items-center justify-center relative">
+        <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:80px_80px] opacity-30"></div>
+        
+        <div class="text-center z-10 px-6 max-w-5xl mx-auto">
+            <div class="flex items-center justify-center gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center text-4xl shadow-2xl shadow-cyan-500/50 rotate-12">⚡</div>
+                <h1 class="title-font text-7xl md:text-8xl font-bold tracking-[0.3em] neon-text">KELOMPOK 3</h1>
+            </div>
+            <h2 class="title-font text-5xl md:text-6xl font-bold mb-4 tracking-widest neon-text">FUTURE TECHNOLOGIES</h2>
+            <p class="text-3xl md:text-4xl text-cyan-300 mb-2">Energi Alternatif • Bioteknologi</p>
+            <p class="text-xl md:text-2xl text-cyan-300 mb-12 max-w-lg mx-auto">Membentuk masa depan yang bersih, berkelanjutan, dan lebih baik.</p>
+            
+            <button onclick="startJourney()" class="glow-button px-14 py-6 text-3xl font-medium rounded-3xl border border-cyan-400 hover:border-purple-400 uppercase tracking-[3px] flex items-center gap-4 mx-auto group">
+                <span>MULAI JELAJAHI MASA DEPAN</span>
+                <span class="text-4xl group-active:rotate-45">→</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="hidden">
+        <nav class="bg-[#0a0a2a]/90 backdrop-blur-xl border-b border-cyan-400/30 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-2xl flex items-center justify-center text-2xl shadow-lg">⚡</div>
+                    <h1 class="title-font text-2xl font-bold tracking-widest neon-text">KELOMPOK 3</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest font-medium">
+                    <a onclick="switchTopic(0)" id="tab-0" class="nav-link tab-active">BERANDA</a>
+                    <a onclick="switchTopic(1)" id="tab-1" class="nav-link">ENERGI ALTERNATIF</a>
+                    <a onclick="switchTopic(2)" id="tab-2" class="nav-link">BIOTEKNOLOGI</a>
+                    <a onclick="switchTopic(3)" id="tab-3" class="nav-link">QUIZ</a>
+                    <a onclick="switchTopic(4)" id="tab-4" class="nav-link">KESIMPULAN</a>
+                    <a onclick="backToLanding()" class="nav-link flex items-center gap-1 text-purple-400"><span>KEMBALI KE AWAL</span><span class="text-lg">↩</span></a>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">☰</button>
+            </div>
+            
+            <div id="mobileMenu" class="hidden md:hidden bg-[#0a0a2a] border-t border-cyan-400/30 px-8 py-6 text-center space-y-6 text-lg">
+                <a onclick="switchTopic(0);toggleMobileMenu()" class="block">BERANDA</a>
+                <a onclick="switchTopic(1);toggleMobileMenu()" class="block">ENERGI ALTERNATIF</a>
+                <a onclick="switchTopic(2);toggleMobileMenu()" class="block">BIOTEKNOLOGI</a>
+                <a onclick="switchTopic(3);toggleMobileMenu()" class="block">QUIZ</a>
+                <a onclick="switchTopic(4);toggleMobileMenu()" class="block">KESIMPULAN</a>
+                <a onclick="backToLanding();toggleMobileMenu()" class="block text-purple-400">← KEMBALI KE LANDING</a>
+            </div>
+        </nav>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-8 py-12">
+            
+            <!-- BERANDA -->
+            <div id="topic-0">
+                <div class="mb-16 text-center">
+                    <div class="inline-flex items-center gap-2 bg-white/10 text-emerald-300 text-sm font-medium px-6 py-2 rounded-3xl mb-6 border border-emerald-400/30">👥 KELOMPOK 3 • 2045</div>
+                    <h2 class="title-font text-6xl font-bold neon-text leading-none mb-4">ANGGOTA KELOMPOK 3</h2>
+                    <p class="text-cyan-200 max-w-xl mx-auto">Tim yang membangun masa depan teknologi berkelanjutan</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="member-card bg-[#0f1f2a] rounded-3xl p-8 text-center card-hover">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">👨‍🚀</div>
+                        <h4 class="text-2xl font-bold title-font">Opik Dwi Budi Saputra</h4>
+                        <p class="text-cyan-300 text-sm mt-1">Ketua Kelompok</p>
+                    </div>
+                    <div class="member-card bg-[#0f1f2a] rounded-3xl p-8 text-center card-hover">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">👩‍🔬</div>
+                        <h4 class="text-2xl font-bold title-font">Natasya Widi Anhar</h4>
+                    </div>
+                    <div class="member-card bg-[#0f1f2a] rounded-3xl p-8 text-center card-hover">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-emerald-400 to-cyan-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">👨‍💻</div>
+                        <h4 class="text-2xl font-bold title-font">Cristian Sitorus</h4>
+                    </div>
+                    <div class="member-card bg-[#0f1f2a] rounded-3xl p-8 text-center card-hover">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-orange-400 to-yellow-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">👨‍🔧</div>
+                        <h4 class="text-2xl font-bold title-font">Muhammad Fairuz Izdihar</h4>
+                    </div>
+                    <div class="member-card bg-[#0f1f2a] rounded-3xl p-8 text-center card-hover">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-pink-400 to-purple-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">👩‍🌾</div>
+                        <h4 class="text-2xl font-bold title-font">Aqilla Wizanthi Hanif</h4>
+                    </div>
+                    <div class="member-card bg-[#0f1f2a] rounded-3xl p-8 text-center card-hover">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-cyan-400 to-teal-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">👩‍🔧</div>
+                        <h4 class="text-2xl font-bold title-font">Noviyanti Nurhafizah</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ENERGI ALTERNATIF -->
+            <div id="topic-1" class="hidden">
+                <div class="mb-16 text-center">
+                    <div class="inline-flex items-center gap-2 bg-white/10 text-cyan-300 text-sm font-medium px-6 py-2 rounded-3xl mb-6 border border-cyan-400/30">🌍 ENERGI BERSIH 2045</div>
+                    <h2 class="title-font text-6xl font-bold neon-text leading-none mb-4">SUMBER ENERGI ALTERNATIF</h2>
+                    <p class="text-cyan-200 max-w-xl mx-auto">Menggantikan bahan bakar fosil dengan energi yang dapat diperbarui dan ramah lingkungan.</p>
+                </div>
+                
+                <!-- PENGERTIAN LENGKAP -->
+                <section class="mb-20">
+                    <h3 class="section-header text-4xl font-bold mb-8 flex items-center gap-4"><span>PENGERTIAN</span><span class="text-3xl">🔬</span></h3>
+                    <div class="bg-[#0f0f2a] border border-cyan-400/20 rounded-3xl p-10 md:p-14 text-lg leading-relaxed">
+                        <p class="mb-6">Sumber energi alternatif adalah segala bentuk energi yang berasal dari sumber alam yang dapat diperbarui dan tidak bergantung pada bahan bakar fosil seperti minyak bumi, batu bara, dan gas alam. Energi fosil ini jumlahnya terbatas dan semakin menipis karena terus dieksploitasi selama ratusan tahun. Selain itu, pembakaran bahan bakar fosil menghasilkan emisi karbon dioksida yang sangat besar, menyebabkan pemanasan global, perubahan iklim, dan pencemaran udara yang membahayakan kesehatan manusia serta ekosistem bumi.</p>
+                        <p class="mb-8">Oleh karena itu, energi alternatif dikembangkan sebagai solusi masa depan yang berkelanjutan. Energi alternatif umumnya memiliki tiga karakteristik utama:</p>
+                        <ul class="grid grid-cols-1 md:grid-cols-3 gap-6 text-base">
+                            <li class="flex items-start gap-3"><span class="text-2xl">♻️</span><div><strong>Dapat diperbarui</strong> – Sumbernya terus tersedia secara alami dan tidak akan habis.</div></li>
+                            <li class="flex items-start gap-3"><span class="text-2xl">🌿</span><div><strong>Ramah lingkungan</strong> – Emisi karbon rendah atau bahkan nol, sehingga tidak memperburuk pemanasan global.</div></li>
+                            <li class="flex items-start gap-3"><span class="text-2xl">🌍</span><div><strong>Mengurangi dampak negatif</strong> – Membantu menjaga keseimbangan ekosistem dan meningkatkan kualitas udara serta air di bumi.</div></li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- JENIS-JENIS -->
+                <section class="mb-20">
+                    <h3 class="section-header text-4xl font-bold mb-8 flex items-center gap-4"><span>JENIS-JENIS SUMBER ENERGI ALTERNATIF</span><span class="text-3xl">🌐</span></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <div class="card-hover bg-gradient-to-br from-[#0f1f2a] to-[#112233] border border-cyan-400/30 rounded-3xl overflow-hidden">
+                            <div class="h-2 bg-gradient-to-r from-yellow-300 to-cyan-400"></div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-6"><div><span class="text-5xl">☀️</span><h4 class="text-3xl font-bold title-font mt-4">Energi Surya</h4></div><span class="px-4 py-1 text-xs bg-yellow-300/20 text-yellow-300 rounded-3xl font-medium">MELIMPAH</span></div>
+                                <p class="text-cyan-100 mb-8">Energi yang berasal dari cahaya dan panas matahari.</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div><span class="text-emerald-300">Kelebihan</span><ul class="mt-2 space-y-1 text-xs"><li>✅ Tidak mencemari</li><li>✅ Melimpah</li></ul></div>
+                                    <div><span class="text-red-300">Kekurangan</span><ul class="mt-2 space-y-1 text-xs"><li>⚠️ Bergantung sinar matahari</li></ul></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-br from-[#0f2a1a] to-[#113322] border border-cyan-400/30 rounded-3xl overflow-hidden">
+                            <div class="h-2 bg-gradient-to-r from-emerald-400 to-cyan-400"></div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-6"><div><span class="text-5xl">🌬️</span><h4 class="text-3xl font-bold title-font mt-4">Energi Angin</h4></div><span class="px-4 py-1 text-xs bg-emerald-300/20 text-emerald-300 rounded-3xl font-medium">TERBARUI</span></div>
+                                <p class="text-cyan-100 mb-8">Memanfaatkan hembusan angin untuk menggerakkan turbin.</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div><span class="text-emerald-300">Kelebihan</span><ul class="mt-2 space-y-1 text-xs"><li>✅ Ramah lingkungan</li><li>✅ Dapat diperbarui</li></ul></div>
+                                    <div><span class="text-red-300">Kekurangan</span><ul class="mt-2 space-y-1 text-xs"><li>⚠️ Membutuhkan daerah berangin</li></ul></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-br from-[#1a1f2a] to-[#112244] border border-cyan-400/30 rounded-3xl overflow-hidden">
+                            <div class="h-2 bg-gradient-to-r from-blue-400 to-cyan-400"></div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-6"><div><span class="text-5xl">💧</span><h4 class="text-3xl font-bold title-font mt-4">Energi Air</h4></div><span class="px-4 py-1 text-xs bg-blue-300/20 text-blue-300 rounded-3xl font-medium">SKALA BESAR</span></div>
+                                <p class="text-cyan-100 mb-8">Energi dari aliran air (PLTA).</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div><span class="text-emerald-300">Kelebihan</span><ul class="mt-2 space-y-1 text-xs"><li>✅ Listrik besar</li><li>✅ Tidak ada polusi udara</li></ul></div>
+                                    <div><span class="text-red-300">Kekurangan</span><ul class="mt-2 space-y-1 text-xs"><li>⚠️ Membutuhkan bendungan</li></ul></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-br from-[#2a1f1a] to-[#331111] border border-cyan-400/30 rounded-3xl overflow-hidden">
+                            <div class="h-2 bg-gradient-to-r from-orange-400 to-cyan-400"></div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-6"><div><span class="text-5xl">🌋</span><h4 class="text-3xl font-bold title-font mt-4">Energi Panas Bumi</h4></div><span class="px-4 py-1 text-xs bg-orange-300/20 text-orange-300 rounded-3xl font-medium">STABIL</span></div>
+                                <p class="text-cyan-100 mb-8">Energi dari panas di dalam bumi (PLTP).</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div><span class="text-emerald-300">Kelebihan</span><ul class="mt-2 space-y-1 text-xs"><li>✅ Energi stabil</li><li>✅ Ramah lingkungan</li></ul></div>
+                                    <div><span class="text-red-300">Kekurangan</span><ul class="mt-2 space-y-1 text-xs"><li>⚠️ Hanya di daerah tertentu</li></ul></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-hover bg-gradient-to-br from-[#2a1f2a] to-[#3a2a3a] border border-cyan-400/30 rounded-3xl overflow-hidden">
+                            <div class="h-2 bg-gradient-to-r from-amber-400 to-cyan-400"></div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-6"><div><span class="text-5xl">🌱</span><h4 class="text-3xl font-bold title-font mt-4">Energi Biomassa</h4></div><span class="px-4 py-1 text-xs bg-amber-300/20 text-amber-300 rounded-3xl font-medium">ORGANIK</span></div>
+                                <p class="text-cyan-100 mb-8">Energi dari bahan organik seperti tumbuhan & limbah.</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div><span class="text-emerald-300">Kelebihan</span><ul class="mt-2 space-y-1 text-xs"><li>✅ Dapat diperbarui</li><li>✅ Mengurangi sampah</li></ul></div>
+                                    <div><span class="text-red-300">Kekurangan</span><ul class="mt-2 space-y-1 text-xs"><li>⚠️ Emisi CO₂ saat dibakar</li></ul></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- BIOTEKNOLOGI -->
+            <div id="topic-2" class="hidden">
+                <div class="mb-16 text-center">
+                    <div class="inline-flex items-center gap-2 bg-white/10 text-purple-300 text-sm font-medium px-6 py-2 rounded-3xl mb-6 border border-purple-400/30">🧬 BIOTEKNOLOGI 2045</div>
+                    <h2 class="title-font text-6xl font-bold neon-text leading-none mb-4">BIOTEKNOLOGI MODERN</h2>
+                    <p class="text-cyan-200 max-w-xl mx-auto">Pemanfaatan makhluk hidup dan sistem biologis untuk mengatasi masalah global termasuk energi bersih.</p>
+                </div>
+                
+                <!-- PENGERTIAN BIOTEKNOLOGI -->
+            
